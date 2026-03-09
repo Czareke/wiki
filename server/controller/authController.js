@@ -275,7 +275,6 @@
 
     // Delete all refresh tokens for this user (log out from all devices)
     await RefreshToken.deleteMany({ user: user._id });
-
     const newToken = signToken(user._id);
     res.status(200).json({
         status: "success",
